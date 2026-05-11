@@ -190,6 +190,7 @@ Drop trigger  PayHospitalFee;
 DELIMITER //
 CREATE PROCEDURE PayHospitalFee(IN p_patient_id INT, IN p_amount DECIMAL(18,2)) 
 BEGIN
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
 	begin
 ROLLBACK;
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lỗi: Hệ thống gặp sự cố, giao dịch đã được hủy!';
